@@ -2192,7 +2192,7 @@ class FtConnectTransport(
                         (msg.data.containsKey("result") && !readBooleanCompat(msg.data, "result", true))
                 val sdVal = readSlantDistanceCompat(msg.data)
                 val hasSd = sdVal.isFinite() && sdVal > 0.001
-                val hasTiltErr = hasTiltErrorInBundle(msg.arg1, msg.arg2, msg.data)
+                val hasTiltErr = hasTiltOrErrorInBundle(msg.arg1, msg.arg2, msg.data)
                 if (!withDistance || !err.isNullOrEmpty() || explicitReject || hasSd || hasTiltErr) {
                     return msg
                 }
